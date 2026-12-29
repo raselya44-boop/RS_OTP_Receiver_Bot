@@ -1,4 +1,5 @@
-python-telegram-bot==21.10
+
 fastapi
-uvicorn
+uvicorn[standard]
+python-telegram-bot>=21.7,<23
 httpx
