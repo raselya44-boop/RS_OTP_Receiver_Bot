@@ -210,3 +210,10 @@ async def telegram_webhook(request: Request):
     await bot.process_update(update)
 
     return {"ok": True}
+async def chatid(update, context):
+    if update.effective_user.id == ADMIN_ID:
+        await update.message.reply_text(
+            f"Group Chat ID: {update.effective_chat.id}"
+        )
+
+bot.add_handler(CommandHandler("chatid", chatid))
